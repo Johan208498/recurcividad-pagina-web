@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recursividad y sus aplicaciones</title>
+    <style>
+        body {
+            font-family: "Arial", "Times New Roman", serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background: #fefefe;
+            color: #2c3e50;
+        }
+        header {
+            background: #a3c4f3; /* azul pastel */
+            color: #2c3e50;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 5px solid #d7e3fc;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        nav {
+            background: #d7e3fc; /* azul más claro */
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #a3c4f3;
+        }
+        nav a {
+            color: #2c3e50;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #6b705c;
+            text-decoration: underline;
+        }
+        section {
+            padding: 50px 60px;
+            background: #fef6e4; /* amarillo pastel suave */
+            margin: 20px auto;
+            border-radius: 15px;
+            max-width: 900px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1d3557;
+            border-bottom: 2px solid #a3c4f3;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #457b9d;
+        }
+        p {
+            text-align: justify;
+            font-size: 1.1em;
+        }
+        .ejemplo {
+            margin: 25px 0;
+            padding: 20px;
+            background: #fde2e4; /* rosado pastel */
+            border-radius: 12px;
+        }
+        footer {
+            background: #a3c4f3;
+            color: #2c3e50;
+            padding: 20px;
+            text-align: center;
+            border-top: 4px solid #d7e3fc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Portada -->
+    <header>
+        <h1>La Recursividad y sus Aplicaciones</h1>
+        <p><strong>Tecnológico de Estudios Superiores de Jocotitlán</strong></p>
+        <p><em>Ingeniería en Sistemas Computacionales</em></p>
+        <p><b>Materia:</b> Estructura de Datos</p>
+        <p><b>Alumnos:</b></p>
+        <p>Johan Bartolo Ángeles</p>
+        <p>Alan Nicolás Cardoso</p>
+        <p>Dulce Hilario Hernández</p>
+        <p><b>Docente:</b></p>
+        <p>Dr. en C.I. Juan Alberto Antonio Velázquez</p>
+    </header>
+
+    <!-- Barra de navegación -->
+    <nav>
+        <a href="#definicion">Definición</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#ejemplos">Ejemplo</a>
+        <a href="#Algoritmos">Algoritmos</a>
+        <a href="#ventajas">Ventajas y Desventajas</a>
+        <a href="#Aplicaciones">Aplicaciones</a>
+        <a href="#Conclusiones">Conclusiones</a>
+        <a href="#referencias">Referencias</a>
+
+    </nav>
+
+    <!-- Definición -->
+    <section id="definicion">
+        <h2>Definición</h2>
+        <p>
+            La recursión o recursividad es la capacidad de un proceso, función o estructura 
+            de definirse a sí misma o aplicarse repetidamente a versiones más pequeñas de un problema. 
+            En términos prácticos, un problema definido para un tamaño <b>N</b> puede dividirse en 
+            instancias menores (<b>&lt; N</b>) del mismo problema. Al llegar a los casos más simples, 
+            denominados <i>casos base</i>, la función puede resolverse sin necesidad de más llamadas.
+        </p>
+        <p>
+            La recursividad se caracteriza por resolver problemas complejos 
+            dividiéndolos en subproblemas más pequeños hasta llegar a una solución trivial. 
+            Esto la convierte en una herramienta fundamental en el diseño de algoritmos, 
+            estructuras jerárquicas y la modelación de fenómenos naturales como fractales.
+        </p>
+        <h3>Funcionamiento de la recursividad</h3>
+        <p><b>División del problema:</b> El problema original se reduce a instancias más pequeñas.</p>
+        <p><b>Llamada recursiva:</b> La función se invoca a sí misma con una versión simplificada.</p>
+        <p><b>Caso base:</b> Se establece una condición de parada que detiene la recursión.</p>
+        <p><b>Reducción y solución:</b> Los resultados se combinan hasta resolver el problema original.</p>
+    </section>
+    
+    <img src="rec.png" alt="Ejemplo de recursivuidad" width="300" height="200">
+
+    <!-- Características -->
+    <section id="caracteristicas">
+        <h2>Características</h2>
+        <p><b>Autorreferencialidad:</b> Un proceso se define en términos de sí mismo.</p>
+        <p><b>Caso base:</b> Condición que detiene la recursión evitando un bucle infinito.</p>
+        <p><b>División del problema:</b> Se descompone en subproblemas más pequeños.</p>
+        <p><b>Combinación de soluciones:</b> Se integran los resultados parciales en una solución completa.</p>
+    </section>
+
+    <!-- Ejemplo -->
+    <section id="ejemplos">
+        <h2>Ejemplo de Factorial</h2>
+        <div class="ejemplo">
+            <p>El factorial de un número \(n!\) se define como:</p>
+            <p><b>Caso base:</b> 0! = 1</p>
+            <p><b>Paso recursivo:</b> n! = n × (n - 1)!</p>
+            <p>Ejemplo para 4!:</p>
+            <p>4! = 4 × 3! → 3! = 3 × 2! → 2! = 2 × 1! → 1! = 1 × 0! → 0! = 1</p>
+            <p>Resolviendo: 1 → 2 → 6 → 24</p>
+        </div>
+    </section>
+        <img src="recc.jpeg" alt="Ejemplo factorial" width="300" height="200">
+
+    <!-- Referencias -->
+    <section id="Algoritmos">
+        <h2>Algoritmos</h2>
+        <p>Los algoritmos de Factorial, Fibonacci, Torres de Hanói y Fractales son conceptos matemáticos y computacionales 
+        que se pueden entender con ejemplos. </p>
+        <h3>Factorial</h3>
+        <p>Explicación: El factorial de un número entero no negativo n, denotado como n!, es el producto de todos los enteros
+            positivos menores o iguales a n. Por ejemplo, 5! = 5 * 4 * 3 * 2 * 1 = 120. El factorial de 0 se define como 1 (0!
+            = 1).</p>
+        <p>Ejemplo Gráfico: Imagina que tienes 3 objetos. Para calcular 3!, haces un "paquete" con 3, otro con 2, otro con 1
+            y al final tienes 6 paquetes en total. </p>
+        <h3>Fibonacci</h3>
+        <p>Explicación: La sucesión de Fibonacci es una secuencia de números donde cada número es la suma de los dos 
+            anteriores. Comienza con 0 y 1, y los números siguientes son 0, 1, 1, 2, 3, 5, 8, 13, y así sucesivamente.</p>
+        <p>Ejemplo Gráfico:</p>
+<p>Empiezas con 0 y 1.</p>
+<p>0 + 1 = 1.</p>
+<p>1 + 1 = 2.</p>
+<p>1 + 2 = 3.</p>
+<p>2 + 3 = 5.</p>
+<p>¡Y así continúa! </p>
+</p>
+<h3>Torres de Hanói</h3>
+        <p>Explicación: Un rompecabezas que consiste en mover una pila de discos de diferentes tamaños de una clavija a otra,
+            siguiendo tres reglas: 1) solo se puede mover un disco a la vez, 2) un disco solo se puede colocar sobre uno más
+            grande o en una clavija vacía, y 3) los discos deben empezar en una sola clavija. </p>
+        <p>Ejemplo Gráfico:
+<p>Inicio: 3 discos ordenados de mayor a menor en la clavija A.</p> 
+<p>Objetivo: Mover toda la pila a la clavija C. </p>
+<p>Proceso: Para un problema de 3 discos:</p>
+<p>Mover los discos 1 y 2 a la clavija B. </p>
+<p>Mover el disco 3 a la clavija C. </p>
+<p>Mover el disco 1 a la clavija A. </p>
+<p>Mover el disco 2 a la clavija C. </p>
+<p>Mover el disco 1 a la clavija B. </p>
+<p>Mover el disco 2 a la clavija A. </p>
+<p>Mover el disco 1 a la clavija C. </p>
+<h3>Fractales</h3>
+        <p>Explicación: Los fractales son patrones matemáticos complejos que muestran autosemejanza; es decir, la misma
+        estructura se repite a diferentes escalas. No importa cuánto te acerques, siempre verás el mismo patrón general. </p>
+        <p>Ejemplo Gráfico:
+<p>Copos de nieve: Cada copo de nieve es un fractal, con la misma forma básica repitiéndose en cada una de sus "ramas". </p>
+        
+    </section>
+    
+
+    <!-- Ventajas y desventajas -->
+    <section id="ventajas">
+        <h2>Ventajas y Desventajas</h2>
+        <h3>Ventajas</h3>
+        <p> Claridad y simplicidad en problemas complejos.</p>
+        <p> Adecuada para problemas naturalmente recursivos (factorial, Fibonacci, árboles).</p>
+        <p>Facilita el diseño de algoritmos jerárquicos y estructurados.</p>
+        <h3>Desventajas</h3>
+        <p>Alto consumo de memoria por las llamadas a la pila.</p>
+        <p> Menor eficiencia que una solución iterativa en algunos casos.</p>
+        <p> Riesgo de desbordamiento de pila (<i>Stack Overflow</i>).</p>
+    </section>
+    <img src="recursivida.jpeg" alt="ventajhas y desventajas" width="300" height="200">
+
+        <!-- aplicaciones -->
+    <section id="Aplicaciones">
+        <h2>Aplicaciones</h2>
+        <h3>La recursividad es una técnica de programación poderosa que se utiliza para resolver problemas complejos
+        al dividirlos en subproblemas más pequeños del mismo tipo. </h3>
+        <p>Aplicaciones en estructuras de datos</p>
+        <p>Recorridos de árboles:La recursividad es fundamental para recorrer estructuras de datos como los árboles, 
+        permitiendo visitar cada nodo de forma eficiente. Ejemplos clásicos son los recorridos en preorden, inorden y
+        postorden.</p>
+        <p>Aplicaciones en algoritmos</p>
+        <p>Algoritmos de ordenación: Muchos algoritmos de ordenación eficientes, como Quicksort y Mergesort, utilizan la
+        recursividad para dividir el problema en subproblemas más pequeños y luego combinar sus soluciones.</p>
+        <p>Aplicaciones en matemáticas</p>
+        <p>Cálculo de factoriales: Es uno de los ejemplos más sencillos y didácticos de la recursividad. El factorial de un
+        número n se define como n multiplicado por el factorial de n - 1, hasta que se llega al caso base de 1.</p>
+    </section>
+        
+    
+    <!-- conclusiones  -->
+    <section id="Conclusiones">
+        <h2>Conclusiones</h2>
+        <p>Desde nuestra perspectiva nos dimos cuenta que la recursividad es una de lass herramientas mas valiosas que puede
+            aver en las ciencias computacionales ya que nso permite resolver problemas muy complejos de una manera clara y
+            consisa. Nos resulta especialemte util en estructuras de datos como árboles y grafos, así como en la generacion
+            de fractales y en problemas de búsqueda o clasificacion. Ademas nos ha permitido desarrollar un pensamiento más 
+            lógico y estructurado, ya que aprendo a identificar patrones repetitivos dentro de ciertos problemas. Consideramos
+            que la recursividad no solo es una técnica de programación , sino que también es una forma de pensar para abordar 
+            retos computacionales </p>
+      
+    </section>
+
+<!-- Referencias -->
+    <section id="referencias">
+        <h2>Referencias</h2>
+        <p>[1] Wikipedia. “Recursión - Wikipedia, la enciclopedia libre”. Accedido: 2 de octubre de 2025.</p>
+        <p>[2] Luis Llamas. “Qué es y cómo usar las funciones recursivas”. Accedido: 2 de octubre de 2025.</p>
+        <p>[3] R. Gómez. “Ventajas y desventajas del uso de la recursividad”. Scribd. Accedido: 2 de octubre de 2025.</p>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Proyecto académico - Recursividad y sus Aplicaciones</p>
+    </footer>
+
+</body>
+</html>
